@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "745837952138",
+    "project_id": "ecohero-waste-sort-game-14193",
+    "storage_bucket": "ecohero-waste-sort-game-14193.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:745837952138:android:52124cd8c6c6fff6f10173",
+        "android_client_info": {
+          "package_name": "com.UnityTechnologies.com.unity.template.urpblank"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "745837952138-iohui08vbscg7dj0497uls3ro80oq6tl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCTi4ZgIQAcJpV0AryBs7KiIpsBDo2eRsM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "745837952138-iohui08vbscg7dj0497uls3ro80oq6tl.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
