@@ -938,6 +938,7 @@ GameObject:
   - component: {fileID: 336318274}
   - component: {fileID: 336318273}
   - component: {fileID: 336318276}
+  - component: {fileID: 336318277}
   m_Layer: 0
   m_Name: organik
   m_TagString: TrashCan
@@ -1015,6 +1016,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrashCanUIDrag
   type: 0
+--- !u!114 &336318277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 336318271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c652406430026aa42bc231c592a1d472, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanSkinApplier
+  isOrganik: 1
 --- !u!1 &342582130 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6569184659479547430, guid: d196f658a10044a4e88bd5f34b9819f2, type: 3}
@@ -2382,6 +2396,7 @@ GameObject:
   - component: {fileID: 2137472265}
   - component: {fileID: 2137472264}
   - component: {fileID: 2137472263}
+  - component: {fileID: 2137472266}
   m_Layer: 0
   m_Name: anorganik
   m_TagString: TrashCan
@@ -2459,6 +2474,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2137472261}
   m_CullTransparentMesh: 1
+--- !u!114 &2137472266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2137472261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c652406430026aa42bc231c592a1d472, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanSkinApplier
+  isOrganik: 0
 --- !u!1001 &825804880752573815
 PrefabInstance:
   m_ObjectHideFlags: 0
