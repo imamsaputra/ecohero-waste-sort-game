@@ -7,12 +7,16 @@ public class GameData : MonoBehaviour
     public static GameData Instance { get; private set; }
     public event Action OnChanged;
 
-    public string username = "Pemain";
+    public string username = "";
     public int totalCoins;
     public int lastScore;
     public int highScore;
     public string equippedSet = "default";
     HashSet<string> owned = new HashSet<string> { "default" };
+
+    public string Uid { get; private set; } = "";
+    public bool HasUsername => !string.IsNullOrWhiteSpace(username);
+    string Prefix => (string.IsNullOrEmpty(Uid) ? "guest" : Uid) + "_";
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void AutoCreate()
@@ -23,7 +27,24 @@ public class GameData : MonoBehaviour
         Instance.Load();
     }
 
-    // Dipanggil saat game selesai (menang ATAU gagal)
+    // Dipanggil setelah login/daftar berhasil
+    public void LoginAs(string uid, string displayName)
+    {
+        Uid = uid;
+        Load();
+        if (!HasUsername && !string.IsNullOrWhiteSpace(displayName))
+            username = displayName;
+        Save();
+    }
+
+    // Dipanggil saat log out
+    public void Logout()
+    {
+        Uid = "";
+        ResetData();
+        OnChanged?.Invoke();
+    }
+
     public void FinishRun(int score)
     {
         lastScore = score;
@@ -58,12 +79,12 @@ public class GameData : MonoBehaviour
 
     public void Save()
     {
-        PlayerPrefs.SetString("username", username);
-        PlayerPrefs.SetInt("coins", totalCoins);
-        PlayerPrefs.SetInt("last", lastScore);
-        PlayerPrefs.SetInt("high", highScore);
-        PlayerPrefs.SetString("equipped", equippedSet);
-        PlayerPrefs.SetString("owned", string.Join(",", owned));
+        PlayerPrefs.SetString(Prefix + "username", username);
+        PlayerPrefs.SetInt(Prefix + "coins", totalCoins);
+        PlayerPrefs.SetInt(Prefix + "last", lastScore);
+        PlayerPrefs.SetInt(Prefix + "high", highScore);
+        PlayerPrefs.SetString(Prefix + "equipped", equippedSet);
+        PlayerPrefs.SetString(Prefix + "owned", string.Join(",", owned));
         PlayerPrefs.Save();
         OnChanged?.Invoke();
         // NANTI: di sini juga kirim ke Firestore
@@ -71,11 +92,20 @@ public class GameData : MonoBehaviour
 
     void Load()
     {
-        username = PlayerPrefs.GetString("username", "Pemain");
-        totalCoins = PlayerPrefs.GetInt("coins", 0);
-        lastScore = PlayerPrefs.GetInt("last", 0);
-        highScore = PlayerPrefs.GetInt("high", 0);
-        equippedSet = PlayerPrefs.GetString("equipped", "default");
-        owned = new HashSet<string>(PlayerPrefs.GetString("owned", "default").Split(','));
+        username = PlayerPrefs.GetString(Prefix + "username", "");
+        totalCoins = PlayerPrefs.GetInt(Prefix + "coins", 0);
+        lastScore = PlayerPrefs.GetInt(Prefix + "last", 0);
+        highScore = PlayerPrefs.GetInt(Prefix + "high", 0);
+        equippedSet = PlayerPrefs.GetString(Prefix + "equipped", "default");
+        owned = new HashSet<string>(PlayerPrefs.GetString(Prefix + "owned", "default").Split(','));
+        OnChanged?.Invoke();
+    }
+
+    void ResetData()
+    {
+        username = "";
+        totalCoins = lastScore = highScore = 0;
+        equippedSet = "default";
+        owned = new HashSet<string> { "default" };
     }
 }

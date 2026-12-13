@@ -159,6 +159,7 @@ public class LevelManager : MonoBehaviour
 
         sessionScore++;
         caught++;
+        AudioManager.Sfx(AudioManager.Correct);          // SUARA: sampah masuk
         Destroy(it.rt.gameObject);
         items.RemoveAt(index);
         UpdateHUD();
@@ -186,6 +187,7 @@ public class LevelManager : MonoBehaviour
         {
             AkhiriRun();
             if (scoreTextFinish) scoreTextFinish.text = sessionScore.ToString();
+            AudioManager.Sfx(AudioManager.Finish);       // SUARA: finish
             popupFinish.SetActive(true);
         }
         else if (level == 2) popupLv2.SetActive(true);
@@ -198,6 +200,7 @@ public class LevelManager : MonoBehaviour
         ClearItems();
         AkhiriRun();
         if (scoreTextFailed) scoreTextFailed.text = sessionScore.ToString();
+        AudioManager.Sfx(AudioManager.Fail);             // SUARA: failed
         popupFailed.SetActive(true);
     }
 

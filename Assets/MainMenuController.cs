@@ -1,23 +1,33 @@
 using UnityEngine;
-using UnityEngine.SceneManagement; // Wajib untuk mengatur perpindahan scene
+using UnityEngine.SceneManagement;
 
 public class MainMenuController : MonoBehaviour
 {
-    // 1. Dipanggil oleh tombol "Play" di Scene 1 (Scene_01_Welcome)
+    // Tombol "Play" di Scene_01_Welcome
     public void PlayGame()
     {
         SceneManager.LoadScene("scene_03_gameplay");
     }
 
-    // 2. Dipanggil oleh tombol "EXIT" di Scene 3 (Popup Failed / Finish)
+    // Tombol "EXIT" di popup Failed / Finish
     public void GoToMainMenu()
     {
         SceneManager.LoadScene("Scene_01_Welcome");
     }
 
-    // 3. Dipanggil oleh tombol "REPLAY" di Scene 3 (Popup Failed / Finish)
+    // Tombol "REPLAY" (kalau masih dipakai)
     public void RestartGame()
     {
         SceneManager.LoadScene("scene_03_gameplay");
+    }
+
+    // Tombol "EXIT" di menu utama: keluar dari aplikasi
+    public void QuitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;   // di Editor: hentikan Play
+#else
+        Application.Quit();                                // di Android: tutup aplikasi
+#endif
     }
 }
